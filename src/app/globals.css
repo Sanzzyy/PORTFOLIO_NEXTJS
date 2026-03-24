@@ -18,13 +18,9 @@
     color: var(--color-light);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    @apply bg-background text-foreground;
   }
   * {
     @apply border-border outline-ring/50;
-  }
-  html {
-    @apply font-sans;
   }
 }
 
@@ -33,6 +29,8 @@ html {
 }
 
 @theme inline {
+  --animate-cell-ripple: cell-ripple var(--duration, 2s) var(--delay, 0ms) ease
+    forwards;
   --font-heading: var(--font-sans);
   --font-sans: var(--font-sans);
   --color-sidebar-ring: var(--sidebar-ring);
@@ -73,6 +71,29 @@ html {
   --radius-2xl: calc(var(--radius) * 1.8);
   --radius-3xl: calc(var(--radius) * 2.2);
   --radius-4xl: calc(var(--radius) * 2.6);
+  /* TAMBAHKAN KEYFRAMES INI DI BAWAH BLOK @theme */
+  @keyframes cell-ripple {
+    0% {
+      opacity: 0.4;
+      transform: scale(1);
+      background-color: transparent;
+    }
+    50% {
+      opacity: 1;
+      transform: scale(0.9);
+      background-color: rgba(
+        255,
+        255,
+        255,
+        0.1
+      ); /* Efek cahaya putih redup saat diklik */
+    }
+    100% {
+      opacity: 0.4;
+      transform: scale(1);
+      background-color: transparent;
+    }
+  }
 }
 
 :root {

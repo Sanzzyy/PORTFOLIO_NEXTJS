@@ -1,9 +1,17 @@
 import Image from "next/image";
+import { BackgroundRippleEffect } from "./ui/background-ripple-effect";
 
 export default function HeroSection() {
   return (
-    <section id="home" className="min-h-screen flex items-center pt-16">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+    <section
+      id="home"
+      className="min-h-screen flex items-center pt-16 relative overflow-hidden"
+    >
+      <div className="absolute inset-0 z-0">
+        <BackgroundRippleEffect />
+      </div>
+
+      <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 w-full pointer-events-none">
         {/* Ubah menjadi Grid 2 Kolom di layar besar */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
           {/* Kolom Kiri: Teks (Sama seperti sebelumnya) */}
